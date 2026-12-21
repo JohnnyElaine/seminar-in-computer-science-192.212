@@ -1,0 +1,118 @@
+digraph G {
+  bgcolor="transparent";
+  margin=0;
+  ranksep=0.55;
+  nodesep=0.45;
+  node [fontname="Helvetica", fontsize=12, penwidth=1.2];
+  edge [fontname="Helvetica", fontsize=10, color="#1E293B", penwidth=1.2];
+
+  subgraph cluster_tdd {
+    label="Hierarchical TDD (Re-Scan All Predicate Nodes)";
+    style="rounded,dashed";
+    color="#94A3B8";
+    margin=14;
+
+    subgraph cluster_main {
+      label=<Main Diagram <I>T</I><SUB>0</SUB>>;
+      style="rounded,dashed";
+      color="#CBD5E1";
+      margin=12;
+
+      __root_entry__ [shape=point, width=0.01, height=0.01, style=invis];
+      __root_entry__ -> 9 [arrowsize=0.8];
+      9 [label=<9: <I>x</I><SUB>0</SUB> &le; 0.5>, shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#64748B"];
+      9 -> 4 [style=dotted];
+      9 -> 8 [style=solid];
+
+      4 [label=<4: <I>t</I>&lang;<I>o</I><SUB>0</SUB>, <I>o</I><SUB>1</SUB>, <I>o</I><SUB>2</SUB>, <I>o</I><SUB>3</SUB>&rang;>, shape=box, style="filled", fillcolor="#6366F120", color="#818CF8", fontcolor="#4338CA", width=1.60];
+      4 -> 0 [taillabel="0", labeldistance=1.8, labelangle=-34, style=dashed, color="#818CF8", fontcolor="#6366F1"];
+      4 -> 1 [taillabel="1", labeldistance=1.7, labelangle=-11, style=dashed, color="#818CF8", fontcolor="#6366F1"];
+      4 -> 0 [taillabel="2", labeldistance=1.7, labelangle=11,  style=dashed, color="#818CF8", fontcolor="#6366F1"];
+      4 -> 1 [taillabel="3", labeldistance=1.8, labelangle=34,  style=dashed, color="#818CF8", fontcolor="#6366F1"];
+
+      8 [label=<8: <I>t</I>&lang;<I>o</I><SUB>0</SUB>, <I>o</I><SUB>1</SUB>, <I>o</I><SUB>2</SUB>, <I>o</I><SUB>3</SUB>&rang;>, shape=box, style="filled", fillcolor="#6366F120", color="#818CF8", fontcolor="#4338CA", width=1.60];
+      8 -> 1 [taillabel="0", labeldistance=1.8, labelangle=-34, style=dashed, color="#818CF8", fontcolor="#6366F1"];
+      8 -> 5 [taillabel="1", labeldistance=1.7, labelangle=-11, style=dashed, color="#818CF8", fontcolor="#6366F1"];
+      8 -> 1 [taillabel="2", labeldistance=1.7, labelangle=11,  style=dashed, color="#818CF8", fontcolor="#6366F1"];
+      8 -> 5 [taillabel="3", labeldistance=1.8, labelangle=34,  style=dashed, color="#818CF8", fontcolor="#6366F1"];
+
+      0 [label=<0: {pause}>, shape=none, margin=0.04, fontcolor="#64748B"];
+      1 [label=<1: {slow}>, shape=none, margin=0.04, fontcolor="#64748B"];
+      5 [label=<5: {fast}>, shape=none, margin=0.04, fontcolor="#64748B"];
+
+      { rank=same; 0; 1; 5; }
+      0 -> 1 -> 5 [style=invis];
+    }
+
+    subgraph cluster_t0 {
+      label=<Template <I>T</I><SUB>1</SUB> (<I>t</I><SUB>0</SUB>)>;
+      style="rounded,filled,dashed";
+      fillcolor="#6366F10C";
+      color="#818CF8";
+      penwidth=1.0;
+      margin=12;
+
+      t0 [label=<<I>t</I>&lang;<I>o</I><SUB>0</SUB>, <I>o</I><SUB>1</SUB>, <I>o</I><SUB>2</SUB>, <I>o</I><SUB>3</SUB>&rang;>, shape=box, style="rounded,filled", fillcolor="#6366F120", color="#818CF8", fontcolor="#4338CA"];
+      t0 -> 10 [style=dashed, color="#818CF8"];
+      10 [label=<10: <I>x</I><SUB>1</SUB> &le; 20>, shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#64748B"];
+      10 -> 2 [style=dotted];
+      10 -> 3 [style=solid];
+      2 [label=<2: <I>x</I><SUB>1</SUB> &le; 80>, shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#64748B"];
+      2 -> 11 [style=dotted];
+      2 -> 12 [style=solid];
+      11 [label=<11: {<I>o</I><SUB>0</SUB>}>, shape=none, margin=0.04, fontcolor="#64748B"];
+      12 [label=<12: {<I>o</I><SUB>1</SUB>}>, shape=none, margin=0.04, fontcolor="#64748B"];
+      3 [label=<3: <I>x</I><SUB>2</SUB> &le; 45>, shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#64748B"];
+      3 -> 13 [style=dotted];
+      3 -> 14 [style=solid];
+      13 [label=<13: {<I>o</I><SUB>2</SUB>}>, shape=none, margin=0.04, fontcolor="#64748B"];
+      14 [label=<14: {<I>o</I><SUB>3</SUB>}>, shape=none, margin=0.04, fontcolor="#64748B"];
+
+      { rank=same; 11; 12; 13; 14; }
+      11 -> 12 -> 13 -> 14 [style=invis];
+    }
+  }
+
+  subgraph cluster_term {
+    label="Iteration 2 Buckets & Termination Check";
+    style="rounded,dashed";
+    color="#94A3B8";
+    margin=14;
+
+    term_table [
+      shape=plain,
+      label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1">
+          <TR>
+            <TD BGCOLOR="#F1F5F9"><FONT COLOR="#0F172A"><B>Predicate &lambda;(n)</B></FONT></TD>
+            <TD BGCOLOR="#F1F5F9"><FONT COLOR="#0F172A"><B>Nodes</B></FONT></TD>
+            <TD BGCOLOR="#F1F5F9"><FONT COLOR="#0F172A"><B>Status</B></FONT></TD>
+          </TR>
+          <TR>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B"><I>x</I><SUB>0</SUB> &le; 0.5</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">[9]</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">Singleton</FONT></TD>
+          </TR>
+          <TR>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B"><I>x</I><SUB>1</SUB> &le; 20</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">[10]</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">Singleton</FONT></TD>
+          </TR>
+          <TR>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B"><I>x</I><SUB>1</SUB> &le; 80</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">[2]</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">Singleton</FONT></TD>
+          </TR>
+          <TR>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B"><I>x</I><SUB>2</SUB> &le; 45</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">[3]</FONT></TD>
+            <TD BGCOLOR="#F8FAFC"><FONT COLOR="#64748B">Singleton</FONT></TD>
+          </TR>
+          <TR>
+            <TD COLSPAN="3" BGCOLOR="#DCFCE7"><FONT COLOR="#15803D"><B>No candidate pairs (<I>g</I><SUB>max</SUB> = 0) &rarr; Terminate</B></FONT></TD>
+          </TR>
+        </TABLE>
+      >
+    ];
+  }
+}
