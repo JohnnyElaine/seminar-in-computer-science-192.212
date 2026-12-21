@@ -22,6 +22,37 @@
 \usepackage{xspace}
 \newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
 
+\newcommand{\pdfslide}[2][]{%
+  {%
+    \setbeamertemplate{background}{%
+      \vbox to \paperheight{%
+        \vfil
+        \hbox to \paperwidth{%
+          \hfil
+          \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{#2}%
+          \hfil
+        }%
+        \vfil
+      }%
+    }%
+    \begin{frame}[#1]\end{frame}%
+  }%
+}
+
+\newcommand{\pdfbg}[1]{%
+  \setbeamertemplate{background}{%
+    \vbox to \paperheight{%
+      \vfil
+      \hbox to \paperwidth{%
+        \hfil
+        \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{#1}%
+        \hfil
+      }%
+      \vfil
+    }%
+  }%
+}
+
 \title{Template Decision Diagrams}
 \subtitle{for
 Meta Control and Explainability}
@@ -101,40 +132,11 @@ Meta Control and Explainability}
     \end{figure}
 \end{frame}
 
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/robot_vacuum_dt.pdf}
-  \end{figure}
-\end{frame}
-
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/robot_vacuum_dt_highlighted.pdf}
-  \end{figure}
-\end{frame}
-
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/robot_vacuum_tdd.pdf}
-  \end{figure}
-\end{frame}
-
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/robot_vacuum_underspecified.pdf}
-  \end{figure}
-\end{frame}
-
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/robot_vacuum_why_not_dd.pdf}
-  \end{figure}
-\end{frame}
+{\pdfbg{img/fig/example/robot_vacuum_dt.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/robot_vacuum_dt_highlighted.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/robot_vacuum_tdd.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/robot_vacuum_underspecified.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/robot_vacuum_why_not_dd.pdf}\begin{frame}\end{frame}}
 
 \section{Technical Insights}
 
@@ -147,144 +149,29 @@ Meta Control and Explainability}
     \end{figure}
 \end{frame}
 
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/0.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/1.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/2.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/3.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/4.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/5.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/6.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/7.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/8.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/9.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/10.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/11.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/12.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/13.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/14.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/15.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/16.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/17.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/18.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/19.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/20.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/21.pdf}
-  \end{figure}
-\end{frame}
-\begin{frame}[plain]
-  \begin{figure}
-    \centering
-    \includegraphics[width=\textwidth,height=\paperheight,,keepaspectratio]{img/fig/example/worked/22.pdf}
-  \end{figure}
-\end{frame}
+{\pdfbg{img/fig/example/worked/0.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/1.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/2.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/3.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/4.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/5.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/6.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/7.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/8.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/9.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/10.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/11.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/12.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/13.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/14.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/15.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/16.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/17.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/18.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/19.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/20.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/21.pdf}\begin{frame}\end{frame}}
+{\pdfbg{img/fig/example/worked/22.pdf}\begin{frame}\end{frame}}
 
 \section{Thoughts}
 
