@@ -329,13 +329,12 @@ Reduce DD nodes by re-ordering predicates to expose more mergeable subtrees.
 
 {%
 \setbeamertemplate{frame footer}{Kinsk{\'a} et al. (2026), \textit{dtControl2+ $\varepsilon$}, FMCAD \cite{dtcontrol2+}}
-\begin{frame}{dtControl2 + $\epsilon$: : Trading Optimality for Explainability in MDPs via
-    Decision Trees}
-    Main idea:
-
+\begin{frame}{dtControl2 + $\epsilon$: : Trading Optimality for Explainability}
+    Remove paths if they provide a tiny gain, or get called rarely and do not have major impact.
+    
     \begin{figure}
     \centering
-    \includegraphics[width=\textwidth,height=\paperheight,keepaspectratio]{img/fig/example/pdd.pdf}
+    \includegraphics[width=\textwidth,height=\paperheight,keepaspectratio]{img/fig/dtcontrol2.pdf}
     \end{figure}
 \end{frame}
 }
